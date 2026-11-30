@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MCREZIL CASE WORLD | Cases delivered across Uganda</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0b0b0b;--paper:#ffffff;--sun:#4d86ff;--blue:#1553c7;--red:#d11f1f;--green:#12803a;--card:#f1f4f9}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Special Elite","Courier New",monospace;font-size:17px;line-height:1.6}
+h1,h2,h3,.logo{font-family:Bungee,Impact,sans-serif;font-weight:400;line-height:1.1;margin:0}
+.stripe{height:14px;background:linear-gradient(90deg,var(--ink) 0 25%,var(--sun) 25% 50%,var(--red) 50% 75%,var(--green) 75%)}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 5vw;background:var(--ink);color:var(--paper);flex-wrap:wrap}
+.logo{font-size:1.3rem;color:var(--sun);text-shadow:2px 2px 0 var(--red);text-decoration:none}
+nav a{color:var(--paper);margin-left:18px;text-decoration:none;border-bottom:2px solid transparent}
+nav a:hover,nav a:focus-visible{border-color:var(--sun);outline:none}
+.hero{padding:7vh 5vw 6vh;background:var(--blue);color:#fff;border-bottom:6px solid var(--ink)}
+.hero h1{font-size:clamp(2.4rem,9vw,5.8rem);color:#fff;text-shadow:4px 4px 0 var(--ink),7px 7px 0 var(--red);max-width:14ch}
+.search input{color:var(--ink)}
+.hero p{max-width:52ch;margin:26px 0 22px;font-size:1.1rem}
+.search{position:relative;max-width:620px}
+.search label{font-family:Bungee,sans-serif;font-size:.95rem;display:block;margin-bottom:6px}
+.search input{width:100%;padding:16px 18px;font:inherit;font-size:1.15rem;border:4px solid var(--ink);background:var(--card);box-shadow:6px 6px 0 var(--ink)}
+.search input:focus{outline:3px solid var(--red);outline-offset:2px}
+.sug{position:absolute;left:0;right:0;top:100%;margin:4px 0 0;padding:0;list-style:none;background:var(--card);border:4px solid var(--ink);max-height:260px;overflow:auto;z-index:5;display:none}
+.sug li{padding:10px 18px;cursor:pointer;display:flex;justify-content:space-between;gap:10px}
+.sug li:hover,.sug li.on{background:var(--sun)}
+.sug small{opacity:.7}
+.result{margin-top:30px;max-width:620px;padding:18px 20px;background:var(--ink);color:var(--paper);border-left:12px solid var(--red)}
+.result h3{color:var(--sun);font-size:1.4rem;margin-bottom:6px}
+.result.bad{border-left-color:var(--sun)}
+section{padding:8vh 5vw}
+section>h2{font-size:clamp(1.8rem,5vw,3rem);margin-bottom:8px;text-shadow:3px 3px 0 var(--sun)}
+.sub{max-width:60ch;margin:0 0 30px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:26px}
+.case{background:var(--card);border:4px solid var(--ink);padding:20px;box-shadow:8px 8px 0 var(--ink);display:flex;flex-direction:column;gap:10px}
+.case svg{width:100%;height:110px}
+.case h3{font-size:1.5rem}
+.price{font-family:Bungee,sans-serif;font-size:1.3rem;color:var(--red)}
+.qty{display:flex;align-items:center;gap:10px;margin-top:auto}
+.qty button,.btn{font-family:Bungee,sans-serif;font-size:1rem;border:3px solid var(--ink);background:var(--sun);color:var(--ink);padding:10px 16px;cursor:pointer;box-shadow:4px 4px 0 var(--ink)}
+.qty button{padding:6px 14px}
+.btn:hover,.qty button:hover{background:var(--red);color:var(--paper)}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.qty output{min-width:2ch;text-align:center;font-size:1.3rem}
+#order{background:var(--ink);color:var(--paper)}
+#order>h2{color:var(--sun);text-shadow:3px 3px 0 var(--red)}
+form{display:grid;gap:16px;max-width:620px}
+form label{font-family:Bungee,sans-serif;font-size:.85rem;color:var(--sun);display:grid;gap:6px}
+form input,form textarea,form select{font:inherit;padding:12px;border:3px solid var(--sun);background:var(--card);color:var(--ink)}
+.sum{padding:14px;border:3px dashed var(--sun)}
+.sum b{font-family:Bungee,sans-serif;color:var(--sun);font-weight:400}
+.msg{margin-top:16px;padding:14px;background:var(--green);color:#fff;max-width:620px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:22px;list-style:none;padding:0;counter-reset:s}
+.steps li{counter-increment:s;border-top:6px solid var(--red);padding-top:12px}
+.steps li::before{content:counter(s);font-family:Bungee,sans-serif;font-size:2.4rem;color:var(--green);display:block}
+#admin{display:none;background:var(--card);border-top:6px solid var(--ink)}
+#admin table{border-collapse:collapse;width:100%;font-size:.9rem}
+#admin th,#admin td{border:2px solid var(--ink);padding:6px 8px;text-align:left;vertical-align:top}
+.scroll{overflow-x:auto;margin:16px 0}
+footer{padding:26px 5vw;background:var(--ink);color:var(--paper);text-align:center}
+footer a{color:var(--sun)}
+.trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));background:var(--ink);color:var(--paper)}
+.trust div{padding:16px 5vw;border-right:2px solid var(--sun)}
+.trust b{font-family:Bungee,sans-serif;font-weight:400;color:var(--sun);display:block}
+.pic{position:relative;height:190px;border:3px solid var(--ink);background:var(--sun);overflow:hidden}
+.pic svg{position:absolute;inset:0;width:100%;height:100%}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tag{position:absolute;left:0;top:10px;background:var(--ink);color:var(--sun);font-family:Bungee,sans-serif;padding:4px 10px;z-index:2}
+.tag.out{background:var(--red);color:var(--paper)}
+.case.sold{opacity:.65}
+details{border-bottom:3px solid var(--ink);padding:12px 0;max-width:760px}
+summary{font-family:Bungee,sans-serif;cursor:pointer}
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;text-align:left;max-width:900px;margin:0 auto 14px}
+.contact b{color:var(--sun);font-family:Bungee,sans-serif;font-weight:400;display:block}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn:active{transform:none}}
+</style>
+</head>
+<body>
+<div class="stripe"></div>
+<header>
+  <a class="logo" href="#top">MCREZIL CASE WORLD</a>
+  <nav><a href="#recent">Recent cases</a><a href="#cases">Sizes</a><a href="#how">How it works</a><a href="#faq">FAQ</a><a href="#order">Order</a></nav>
+</header>
+
+<main id="top">
+<div class="hero">
+  <h1>Cases for all Uganda</h1>
+  <p>Buy small, medium and large cases and get them delivered to your door in any district. Type your location to see the delivery fee and time before you order.</p>
+  <div class="search">
+    <label for="loc">Where should we deliver?</label>
+    <input id="loc" type="search" placeholder="Type a district, e.g. Gulu" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="sug">
+    <ul class="sug" id="sug" role="listbox"></ul>
+  </div>
+  <div id="result" class="result" hidden aria-live="polite"></div>
+</div>
+
+<div class="trust" id="trust"></div>
+
+<section id="recent">
+  <h2>Recent cases for sale</h2>
+  <p class="sub">Fresh stock with real photos. Tap Add to order to put a case in your order.</p>
+  <div class="grid" id="recentGrid"></div>
+</section>
+
+<section id="cases">
+  <h2>Pick your size</h2>
+  <p class="sub">Three sizes, one price each. Add the ones you want, then place your order below.</p>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section id="how">
+  <h2>How it works</h2>
+  <ol class="steps">
+    <li>Search your district to check delivery.</li>
+    <li>Choose the sizes and how many you need.</li>
+    <li>Send your order by WhatsApp. We confirm by phone and deliver.</li>
+  </ol>
+</section>
+
+<section id="faq">
+  <h2>Questions</h2>
+  <details><summary>Do you deliver outside Kampala?</summary><p>Yes. We deliver to every district in Uganda. Search your district at the top to see the fee and time.</p></details>
+  <details><summary>How do I pay?</summary><p id="payTxt"></p></details>
+  <details><summary>My village is not in the list.</summary><p>Type it in yourself. We confirm every order by phone before delivery.</p></details>
+  <details><summary>How do I know which size to buy?</summary><p>Small is for phones and documents, medium for tablets and cameras, large for laptops and tools.</p></details>
+</section>
+
+<section id="order">
+  <h2>Place your order</h2>
+  <p class="sub">Add at least one case above, then fill in your details.</p>
+  <form id="form">
+    <label>Your name<input name="name" required autocomplete="name"></label>
+    <label>Phone number<input name="phone" type="tel" required placeholder="0700 000 000" autocomplete="tel"></label>
+    <label>District<input name="district" list="dl" required placeholder="Start typing a district"></label>
+    <datalist id="dl"></datalist>
+    <label>Village or town<input name="village" list="vl" required placeholder="Pick from the list or type yours"></label>
+    <datalist id="vl"></datalist>
+    <label>Landmark or directions (optional)<textarea name="address" rows="2"></textarea></label>
+    <label>How will you pay?<select name="pay" id="pay"><option value="cash">Pay on delivery</option><option value="online">Pay online (Mobile Money)</option></select></label>
+    <div class="sum" id="sum" aria-live="polite">No cases added yet.</div>
+    <button class="btn" type="submit">Send order on WhatsApp</button>
+  </form>
+  <div class="msg" id="done" hidden></div>
+</section>
+
+<section id="admin">
+  <h2>Orders (this browser)</h2>
+  <p class="sub">Orders are saved in this browser only. Export the CSV to keep your records. Open this page with #admin at the end of the address to see this panel.</p>
+  <button class="btn" id="csv">Download CSV</button> <button class="btn" id="clr">Clear orders</button>
+  <div class="scroll"><table id="tbl"></table></div>
+</section>
+</main>
+
+<footer>
+  <div class="contact" id="contact"></div>
+  <p>MCREZIL CASE WORLD. Delivering to all districts of Uganda.</p>
+</footer>
+<div class="stripe"></div>
+
+<script src="backend.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+const fmt = n => "UGX " + n.toLocaleString("en-UG");
+const cart = {small:0, medium:0, large:0};
+
+/* Case artwork */
+const art = h => `<svg viewBox="0 0 160 110" aria-hidden="true"><rect x="${80-h*1.1}" y="${96-h*.9}" width="${h*2.2}" height="${h*.9}" fill="#d11f1f" stroke="#0b0b0b" stroke-width="4"/><rect x="${80-h*.35}" y="${96-h*.9-12}" width="${h*.7}" height="12" fill="none" stroke="#0b0b0b" stroke-width="4"/><rect x="${80-6}" y="${96-h*.55}" width="12" height="10" fill="#ffffff" stroke="#0b0b0b" stroke-width="3"/></svg>`;
+const heights = {small:34, medium:48, large:64};
+
+/* Cases grid */
+$("#grid").innerHTML = DB.SIZES.map(s => `
+  <article class="case">${art(heights[s.id])}
+    <h3>${s.name}</h3><p>${s.note}</p><div class="price">${fmt(s.price)}</div>
+    <div class="qty"><button type="button" data-id="${s.id}" data-d="-1" aria-label="Remove one ${s.name}">-</button>
+      <output id="q-${s.id}">0</output>
+      <button type="button" data-id="${s.id}" data-d="1" aria-label="Add one ${s.name}">+</button></div>
+  </article>`).join("");
+
+/* Business details */
+const B = DB.BUSINESS;
+$("#trust").innerHTML = `<div><b>All districts</b>Delivery across Uganda</div><div><b>3 sizes</b>Small, medium, large</div><div><b>Pay easily</b>${B.payment}</div><div><b>Open</b>${B.hours}</div>`;
+$("#payTxt").textContent = "You can pay by " + B.payment.toLowerCase() + ". We confirm the total by phone first.";
+$("#contact").innerHTML = `<div><b>Call or WhatsApp</b>${B.phone}</div><div><b>Email</b>${B.email}</div><div><b>Based in</b>${B.location}</div>`;
+
+/* Recent cases gallery */
+$("#recentGrid").innerHTML = DB.PRODUCTS.map((p, i) => {
+  const s = DB.SIZES.find(x => x.id === p.size);
+  return `<article class="case ${p.stock ? "" : "sold"}">
+    <div class="pic"><span class="tag ${p.stock ? "" : "out"}">${p.stock ? s.name : "Sold out"}</span>${art(heights[p.size])}<img src="${p.img}" alt="${p.title}" loading="lazy" onerror="this.remove()"></div>
+    <h3>${p.title}</h3><div class="price">${fmt(s.price)}</div>
+    <div class="qty"><button class="btn" type="button" data-add="${p.size}" ${p.stock ? "" : "disabled"}>${p.stock ? "Add to order" : "Sold out"}</button></div>
+  </article>`;
+}).join("");
+$("#recentGrid").addEventListener("click", e => {
+  const b = e.target.closest("button[data-add]"); if (!b) return;
+  cart[b.dataset.add]++; $("#q-" + b.dataset.add).textContent = cart[b.dataset.add]; update();
+  b.textContent = "Added"; setTimeout(() => b.textContent = "Add to order", 900);
+});
+
+/* Villages */
+async function loadVillages(name) {
+  const d = DB.findDistrict(name); if (!d) return;
+  const list = await DB.villages(d.name);
+  $("#vl").innerHTML = list.map(v => `<option value="${esc(v)}">`).join("");
+}
+
+/* District search */
+const loc = $("#loc"), sug = $("#sug"), res = $("#result");
+$("#dl").innerHTML = DB.DISTRICTS.map(d => `<option value="${d.name}">`).join("");
+let hits = [], idx = -1;
+
+function showResult(d, q) {
+  res.hidden = false;
+  if (d) {
+    res.className = "result";
+    res.innerHTML = `<h3>Yes, we deliver to ${d.name}</h3><p>Region: ${d.region}<br>Delivery fee: ${fmt(d.fee)}<br>Arrives in: ${d.days}</p>`;
+    document.querySelector('input[name="district"]').value = d.name;
+    loadVillages(d.name);
+    update();
+  } else {
+    res.className = "result bad";
+    res.innerHTML = `<h3>No district found</h3><p>We could not find "${q}". Check the spelling or try the nearest big town's district.</p>`;
+  }
+}
+function pick(d) { loc.value = d.name; sug.style.display = "none"; loc.setAttribute("aria-expanded","false"); showResult(d); }
+function render() {
+  sug.innerHTML = hits.slice(0,12).map((d,i) => `<li role="option" data-i="${i}" class="${i===idx?"on":""}">${d.name}<small>${d.region}</small></li>`).join("");
+  const open = hits.length > 0;
+  sug.style.display = open ? "block" : "none"; loc.setAttribute("aria-expanded", open);
+}
+loc.addEventListener("input", () => { hits = DB.searchDistricts(loc.value); idx = -1; render();
+  if (!loc.value.trim()) res.hidden = true; });
+loc.addEventListener("keydown", e => {
+  if (e.key === "ArrowDown") { idx = Math.min(idx+1, Math.min(hits.length,12)-1); render(); e.preventDefault(); }
+  else if (e.key === "ArrowUp") { idx = Math.max(idx-1, 0); render(); e.preventDefault(); }
+  else if (e.key === "Enter") { e.preventDefault();
+    const d = hits[idx] || DB.findDistrict(loc.value) || hits[0];
+    if (d) pick(d); else showResult(null, loc.value); }
+  else if (e.key === "Escape") { sug.style.display = "none"; }
+});
+sug.addEventListener("mousedown", e => { const li = e.target.closest("li"); if (li) pick(hits[+li.dataset.i]); });
+document.addEventListener("click", e => { if (!e.target.closest(".search")) sug.style.display = "none"; });
+
+/* Cart + summary */
+$("#grid").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  const id = b.dataset.id; cart[id] = Math.max(0, cart[id] + +b.dataset.d);
+  $("#q-"+id).textContent = cart[id]; update();
+});
+function totals() {
+  const d = DB.findDistrict(document.querySelector('input[name="district"]').value);
+  const items = DB.SIZES.filter(s => cart[s.id]).map(s => ({id:s.id, qty:cart[s.id], price:s.price}));
+  const sub = items.reduce((a,i) => a + i.qty*i.price, 0);
+  const fee = items.length && d ? d.fee : 0;
+  return {d, items, sub, fee, total: sub + fee};
+}
+function update() {
+  const t = totals();
+  $("#sum").innerHTML = !t.items.length ? "No cases added yet."
+    : t.items.map(i => `${i.qty} x ${i.id} case: ${fmt(i.qty*i.price)}`).join("<br>")
+      + `<br>Delivery: ${t.d ? fmt(t.fee) : "choose a district"}<br><b>Total: ${fmt(t.total)}</b>`
+      + ($("#pay").value === "online" ? `<br>Pay online: send the total to <b>${DB.PAY_NUMBER}</b> by Mobile Money.` : "");
+}
+$("#pay").addEventListener("change", update);
+document.querySelector('input[name="district"]').addEventListener("input", e => { update(); loadVillages(e.target.value); });
+
+/* Order */
+$("#form").addEventListener("submit", e => {
+  e.preventDefault();
+  const t = totals(), f = new FormData(e.target), done = $("#done");
+  done.hidden = false;
+  if (!t.items.length) { done.textContent = "Add at least one case first."; return; }
+  if (!t.d) { done.textContent = "Choose a district from the list so we can set the delivery fee."; return; }
+  const online = f.get("pay") === "online";
+  const pay = online ? "Online, Mobile Money to " + DB.PAY_NUMBER : "Pay on delivery";
+  const o = DB.saveOrder({pay, name:f.get("name"), phone:f.get("phone"), district:t.d.name, address:f.get("village") + (f.get("address") ? " - " + f.get("address") : ""), items:t.items, total:t.total});
+  const text = `MCREZIL CASE WORLD order ${o ? o.id : ""}\n` + t.items.map(i => `${i.qty} x ${i.id} case`).join("\n")
+    + `\nDelivery to ${t.d.name}: ${fmt(t.fee)}\nTotal: ${fmt(t.total)}\nPayment: ${pay}\nName: ${f.get("name")}\nPhone: ${f.get("phone")}\nVillage: ${f.get("village")}\nLandmark: ${f.get("address") || "none"}`;
+  done.innerHTML = `Order ${o ? o.id : ""} ready. If WhatsApp did not open, <a style="color:#4d86ff" href="https://wa.me/${DB.WHATSAPP}?text=${encodeURIComponent(text)}" target="_blank" rel="noopener">tap here to send it</a>.` + (online ? `<br>To pay online, send ${fmt(t.total)} to <b>${DB.PAY_NUMBER}</b> by Mobile Money and quote order ${o ? o.id : ""}.` : "");
+  window.open(`https://wa.me/${DB.WHATSAPP}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+});
+
+/* Admin panel */
+function admin() {
+  const on = location.hash === "#admin"; $("#admin").style.display = on ? "block" : "none";
+  if (!on) return;
+  const rows = DB.orders().slice().reverse();
+  $("#tbl").innerHTML = "<tr><th>Order</th><th>Name</th><th>Phone</th><th>District</th><th>Items</th><th>Total</th></tr>"
+    + (rows.map(o => `<tr><td>${o.id}</td><td>${esc(o.name)}</td><td>${esc(o.phone)}</td><td>${o.district}</td><td>${o.items.map(i=>i.qty+"x "+i.id).join(", ")}</td><td>${fmt(o.total)}</td></tr>`).join("") || "<tr><td colspan=6>No orders yet.</td></tr>");
+}
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+$("#csv").onclick = () => { const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([DB.ordersCSV()], {type:"text/csv"})); a.download = "mcrezil-orders.csv"; a.click(); };
+$("#clr").onclick = () => { if (confirm("Clear all saved orders?")) { DB.clearOrders(); admin(); } };
+window.addEventListener("hashchange", admin); admin();
+</script>
+</body>
+</html>
