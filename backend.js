@@ -35,7 +35,9 @@ const DB = (() => {
   // Business details shown on the site. Edit these.
   const BUSINESS = {
     phone: "0746 622 284", email: "hello@example.com", hours: "Mon-Sat, 8am to 6pm",
-    payment: "Mobile Money or cash on delivery", location: "Kampala, Uganda"
+    payment: "Mobile Money or cash on delivery", location: "Kampala, Uganda",
+    whatsapp: "https://wa.me/256746622284",
+    facebook: "", instagram: "", tiktok: ""
   };
 
   // Recent cases for sale. Put photos in the images/ folder and edit this list.
